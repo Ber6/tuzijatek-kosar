@@ -29,6 +29,7 @@ h1{font-size:24px;line-height:1.1;margin:0;flex:1 1 220px}
 .no,.age{position:absolute;top:6px;background:#fff;color:#151214;border-radius:20px;padding:1px 8px;font-size:13px;font-weight:600}
 .no{left:6px}.age{right:6px}.k18 .age{background:#151214;color:#fff}
 .tx{padding:8px 10px 0;display:block;width:100%}.tx b{display:block;line-height:1.2}.tx small{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:2px}
+.gift{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:6px;background:#ffd21f;color:#151214;font-size:13px;font-weight:600}
 .pr{font-size:19px;font-weight:700;padding:4px 10px 0;margin-top:auto;width:100%}.pr s{font-size:13px;font-weight:400;color:var(--mut);margin-left:6px;white-space:nowrap}
 .st{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;padding:8px;font-size:20px;font-weight:700}
 .st button{height:46px;border-radius:10px;border:2px solid var(--line);background:var(--panel);font-size:24px;line-height:1;font-weight:600;padding:0}
@@ -125,7 +126,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function boot(d){
  try{d=d&&d.c?d:JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}
  if(d&&d.c)S={...S,...d};
- $('grid').innerHTML=P.map(p=>`<div class="card k${p.k}" id="c${p.id}"><button class="pic" data-a="${p.id}" aria-label="${p.n} hozzáadása"><span class="im"><img src="${p.img}" alt=""><span class="no">${p.id}</span><span class="age">${p.k}+</span></span><span class="tx"><b>${p.n}</b><small>${p.d}</small></span><span class="pr"></span></button><div class="st"><button data-m="${p.id}" aria-label="${p.n}: egy darab le">−</button><span class="n">0</span><button class="p" data-a="${p.id}" aria-label="${p.n}: egy darab fel">+</button></div></div>`).join('');
+ $('grid').innerHTML=P.map(p=>`<div class="card k${p.k}" id="c${p.id}"><button class="pic" data-a="${p.id}" aria-label="${p.n} hozzáadása"><span class="im"><img src="${p.img}" alt=""><span class="no">${p.id}</span><span class="age">${p.k}+</span></span><span class="tx"><b>${p.n}</b><small>${p.d}</small>${p.g?`<span class="gift">+ ajándék ${p.g}</span>`:''}</span><span class="pr"></span></button><div class="st"><button data-m="${p.id}" aria-label="${p.n}: egy darab le">−</button><span class="n">0</span><button class="p" data-a="${p.id}" aria-label="${p.n}: egy darab fel">+</button></div></div>`).join('');
  $('promo').innerHTML=P.filter(p=>p.t).map(p=>`<label><input type="checkbox" id="o${p.id}" data-o="${p.id}"><span>${p.id} ${p.n}<small>${p.t=='k'?'készlet erejéig':'dec. 28–29.'} · akciós ${ft(p.a)}, normál ${ft(p.r)}</small></span></label>`).join('');
  $('cash').value=S.cash;draw();
 }
@@ -136,7 +137,7 @@ function draw(){
   e.querySelector('.pr').innerHTML=ft(a)+(p.t&&act(p)?`<s>${ft(p.r)}</s>`:'');
   if(p.t)$('o'+p.id).checked=act(p);
   if(q){t+=q*a;n+=q;if(p.k==18)adult=true;if(p.g)g.push(q+' db '+p.g);
-   h+=`<div class="li"><span>${p.n}<small>${q} × ${ft(a)}</small></span><b>${ft(q*a)}</b><button data-d="${p.id}" aria-label="${p.n} törlése">×</button></div>`}}
+   h+=`<div class="li"><span>${p.n}<small>${q} × ${ft(a)}${p.g?` · + ${q} db ajándék ${p.g}`:''}</small></span><b>${ft(q*a)}</b><button data-d="${p.id}" aria-label="${p.n} törlése">×</button></div>`}}
  S.x.forEach((v,i)=>{t+=v;n++;h+=`<div class="li"><span>Egyéb tétel</span><b>${ft(v)}</b><button data-x="${i}" aria-label="Egyéb tétel törlése">×</button></div>`});
  if(t>30000)g.push('1 db világító rúd');
  $('list').innerHTML=h||'<p style="margin:4px 0;color:var(--mut)">Nyomj a termékek képére, és itt összeadódik.</p>';
