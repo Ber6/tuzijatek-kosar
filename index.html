@@ -90,7 +90,7 @@ aside{max-height:88vh;max-height:88dvh}body.lock{overflow:hidden}#more{border:2p
 <button class="btn" id="new">Új vásárló</button><button class="btn" id="undo" hidden>Előző kosár visszahozása</button></div></div></aside></div>
 <script>{
 // Jelszó: csak a lenyomata van itt. Ha HASH megváltozik, mindenkinek újra be kell lépnie.
-const HASH='ca5982f5420eb8424723f2381519cddb852596a6882a048490cbd3de585c8d14',g=i=>document.getElementById(i);
+const HASH='996971a99d7f07feead6c8131113ad0c94c18940bb199242a80011169282c912',g=i=>document.getElementById(i);
 const open=()=>{g('gate').hidden=true;g('app').hidden=false};
 let ok=false;try{ok=localStorage.getItem('tuzijatek-belepes')==HASH}catch(e){}
 if(ok)open();else g('gate').hidden=false;
